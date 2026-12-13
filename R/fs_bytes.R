@@ -39,6 +39,11 @@ as_fs_bytes <- function(x) {
 fs_bytes <- as_fs_bytes
 
 new_fs_bytes <- function(x) {
+  # Always store doubles, vctrs treats integer and double storage as different
+  # types (#409)
+  if (is.integer(x)) {
+    storage.mode(x) <- "double"
+  }
   class(x) <- c("fs_bytes", "numeric")
   x
 }
@@ -219,5 +224,5 @@ vec_cast.fs_bytes.integer <- function(x, to, ...) {
   as_fs_bytes(x)
 }
 vec_cast.integer.fs_bytes <- function(x, to, ...) {
-  unclass(x)
+  vctrs::vec_cast(unclass(x), integer(), ...)
 }
