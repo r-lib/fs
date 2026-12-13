@@ -1,3 +1,7 @@
+# fs (development version)
+
+* `fs_bytes` vectors now always store doubles. Combining a `fs_bytes` vector created from an integer with one created from a double no longer fails inside vctrs, and casting `fs_bytes` to integer errors on non-integer values (@M-Colley, #409).
+
 # fs 2.1.0
 
 * Also prefer system libuv on Ubuntu Linux
