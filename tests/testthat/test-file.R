@@ -43,6 +43,8 @@ describe("file_info", {
         }
       })
       it("can be subset as a tibble", {
+        skip_if_not_installed("tibble")
+        withr::local_options(fs.use_tibble = TRUE)
         x <- file_info("foo/bar")
         expect_s3_class(x, "tbl_df")
         for (col in seq_along(x)) {
