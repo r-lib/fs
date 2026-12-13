@@ -840,3 +840,47 @@ describe("path_expand", {
     })
   })
 })
+
+describe("non-character input (#370)", {
+  it("treats a logical NA like a missing character path", {
+    fns <- list(
+      path_tidy,
+      path_expand,
+      path_expand_r,
+      path_abs,
+      path_rel,
+      path_dir,
+      path_file,
+      path_ext,
+      path_ext_remove,
+      function(x) path_ext_set(x, "txt"),
+      file_exists,
+      dir_exists,
+      link_exists,
+      is_file,
+      is_dir,
+      is_link
+    )
+    for (fn in fns) {
+      expect_equal(fn(NA), fn(NA_character_))
+    }
+  })
+
+  it("converts factors to character", {
+    x <- factor(c("foo/bar.txt", "baz.csv"))
+    expect_equal(path_expand(x), fs_path(c("foo/bar.txt", "baz.csv")))
+    expect_equal(path_expand_r(x), fs_path(c("foo/bar.txt", "baz.csv")))
+    expect_equal(path_dir(x), c("foo", "."))
+    expect_equal(path_file(x), c("bar.txt", "baz.csv"))
+    expect_equal(path_ext(x), c("txt", "csv"))
+    expect_equal(path_ext_remove(x), c("foo/bar", "baz"))
+    expect_equal(path_ext_set(x, "R"), fs_path(c("foo/bar.R", "baz.R")))
+    expect_equal(path_abs(x, "/start"), path_abs(as.character(x), "/start"))
+    expect_equal(path_rel(x), path_rel(as.character(x)))
+    expect_equal(path_has_parent(x, "foo"), c(TRUE, FALSE))
+    expect_equal(
+      unname(file_exists(x)),
+      unname(file_exists(as.character(x)))
+    )
+  })
+})

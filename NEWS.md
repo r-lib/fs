@@ -1,3 +1,7 @@
+# fs (development version)
+
+* `path_expand()`, `path_expand_r()`, `path_abs()`, `path_dir()`, `path_file()`, `path_ext()`, `path_ext_remove()`, `path_ext_set()` and the functions that call `path_expand()`, such as `file_exists()`, `dir_exists()`, `link_exists()`, `is_file()`, `is_dir()`, `is_link()`, `file_info()`, `path_rel()` and `path_has_parent()`, now convert non-character input such as `NA` and factors with `as.character()` (@M-Colley, #370).
+
 # fs 2.1.0
 
 * Also prefer system libuv on Ubuntu Linux
