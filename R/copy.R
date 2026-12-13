@@ -10,6 +10,14 @@
 #' The behavior of `dir_copy()` differs slightly than that of `file.copy()` when
 #' `overwrite = TRUE`. The directory will always be copied to `new_path`, even
 #' if the name differs from the basename of `path`.
+#'
+#' If `overwrite = FALSE` and `new_path` is an existing directory, `dir_copy()`
+#' copies `path` into `new_path`, as the shell command `cp -r path new_path`
+#' does. The copy ends up at `path(new_path, path_file(path))`. Calling
+#' `dir_copy()` repeatedly with the same arguments therefore gives different
+#' results. The first call creates `new_path`. The second call creates
+#' `path(new_path, path_file(path))`. The third call fails because that
+#' directory exists.
 #' @param new_path A character vector of paths to the new locations.
 #' @param overwrite Overwrite files if they exist. If this is `FALSE` and the
 #'   file exists an error will be thrown.
