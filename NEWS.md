@@ -1,7 +1,3 @@
-# fs (development version)
-
-* The `dir_copy()` documentation now describes where the copy goes when `new_path` is an existing directory and `overwrite = FALSE` (@M-Colley, #431).
-
 # fs 2.1.0
 
 * Also prefer system libuv on Ubuntu Linux
