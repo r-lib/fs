@@ -152,11 +152,12 @@ common:			if (set->cmd2 & CMD2_CLR) {
 #define	ADDCMD(a, b, c, d) do {						\
 	if (set >= endset) {						\
 		BITCMD *newset;						\
+		size_t set_offset = (size_t)(set - saveset);		\
 		setlen += SET_LEN_INCR;					\
 		newset = (BITCMD*) reallocarray(saveset, setlen, sizeof(BITCMD));	\
 		if (newset == NULL)					\
 			goto out;					\
-		set = newset + (set - saveset);				\
+		set = newset + set_offset;				\
 		saveset = newset;					\
 		endset = newset + (setlen - 2);				\
 	}								\
