@@ -52,17 +52,18 @@ internal stack, however generally this is done instead by calling
 ## Examples
 
 ``` r
+
 path_temp()
-#> /tmp/Rtmpig9Djm
+#> /tmp/RtmpgqYmV1
 path_temp("does-not-exist")
-#> /tmp/Rtmpig9Djm/does-not-exist
+#> /tmp/RtmpgqYmV1/does-not-exist
 
 file_temp()
 #> /tmp/filedd461c46df20
 file_temp(ext = "png")
-#> /tmp/Rtmpig9Djm/file1ab64f824360.png
+#> /tmp/RtmpgqYmV1/file1a936c71ab0a.png
 file_temp("image", ext = "png")
-#> /tmp/Rtmpig9Djm/image1ab637c21f25.png
+#> /tmp/RtmpgqYmV1/image1a93191b072d.png
 
 
 # You can make the temp file paths deterministic

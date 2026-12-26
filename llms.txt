@@ -14,12 +14,14 @@ You can install the released version of **fs** from
 [CRAN](https://CRAN.R-project.org) with:
 
 ``` r
+
 install.packages("fs")
 ```
 
 And the development version from [GitHub](https://github.com/) with:
 
 ``` r
+
 pak::pak("r-lib/fs")
 ```
 
@@ -80,6 +82,7 @@ Directories and links are special types of files, so `file_` functions
 will generally also work when applied to a directory or link.
 
 ``` r
+
 library(fs)
 
 # Construct a path to a file with `path()`
@@ -120,6 +123,7 @@ itself. You will need to attach
 [magrittr](https://magrittr.tidyverse.org) or similar.
 
 ``` r
+
 library(magrittr)
 
 paths <- file_temp() |>
@@ -144,6 +148,7 @@ paths |> file_delete()
 Some examples…
 
 ``` r
+
 suppressMessages(
   library(tidyverse))
 ```
@@ -151,6 +156,7 @@ suppressMessages(
 Filter files by type, permission and size
 
 ``` r
+
 dir_info("src", recurse = FALSE) |>
   filter(type == "file", permissions == "u+r", size > "10KB") |>
   arrange(desc(size)) |>
@@ -175,6 +181,7 @@ dir_info("src", recurse = FALSE) |>
 Tabulate and display folder size.
 
 ``` r
+
 dir_info("src", recurse = TRUE) |>
   group_by(directory = path_dir(path)) |>
   tally(wt = size, sort = TRUE)
@@ -203,6 +210,7 @@ Read a collection of files into one data frame.
 vector, so it can be used directly with `purrr::map_df(.id)`.
 
 ``` r
+
 # Create separate files for each species
 iris |>
   (\(x) split(x, x$Species))() |>

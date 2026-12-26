@@ -116,15 +116,16 @@ dir_info(
 
 ``` r
 dir_ls(R.home("share"), type = "directory")
-#> /opt/R/4.5.3/lib/R/share/R
-#> /opt/R/4.5.3/lib/R/share/Rd
-#> /opt/R/4.5.3/lib/R/share/dictionaries
-#> /opt/R/4.5.3/lib/R/share/encodings
-#> /opt/R/4.5.3/lib/R/share/java
-#> /opt/R/4.5.3/lib/R/share/licenses
-#> /opt/R/4.5.3/lib/R/share/make
-#> /opt/R/4.5.3/lib/R/share/sh
-#> /opt/R/4.5.3/lib/R/share/texmf
+#> /opt/R/4.6.2/lib/R/share/R
+#> /opt/R/4.6.2/lib/R/share/Rd
+#> /opt/R/4.6.2/lib/R/share/bibliographies
+#> /opt/R/4.6.2/lib/R/share/dictionaries
+#> /opt/R/4.6.2/lib/R/share/encodings
+#> /opt/R/4.6.2/lib/R/share/java
+#> /opt/R/4.6.2/lib/R/share/licenses
+#> /opt/R/4.6.2/lib/R/share/make
+#> /opt/R/4.6.2/lib/R/share/sh
+#> /opt/R/4.6.2/lib/R/share/texmf
 
 # Create a shorter link
 link_create(system.file(package = "base"), "base")
@@ -135,10 +136,10 @@ dir_ls("base", recurse = TRUE, glob = "*.R")
 
 # If you need the full paths input an absolute path
 dir_ls(path_abs("base"))
-#> /tmp/Rtmpig9Djm/base/CITATION    /tmp/Rtmpig9Djm/base/DESCRIPTION 
-#> /tmp/Rtmpig9Djm/base/INDEX       /tmp/Rtmpig9Djm/base/Meta        
-#> /tmp/Rtmpig9Djm/base/R           /tmp/Rtmpig9Djm/base/demo        
-#> /tmp/Rtmpig9Djm/base/help        /tmp/Rtmpig9Djm/base/html        
+#> /tmp/RtmpgqYmV1/base/CITATION    /tmp/RtmpgqYmV1/base/DESCRIPTION 
+#> /tmp/RtmpgqYmV1/base/INDEX       /tmp/RtmpgqYmV1/base/Meta        
+#> /tmp/RtmpgqYmV1/base/R           /tmp/RtmpgqYmV1/base/demo        
+#> /tmp/RtmpgqYmV1/base/help        /tmp/RtmpgqYmV1/base/html        
 
 dir_map("base", identity)
 #> [[1]]
@@ -180,14 +181,14 @@ dir_info("base")
 #> # A tibble: 8 × 18
 #>   path         type    size permissions modification_time   user  group
 #>   <fs::path>   <fct> <fs::> <fs::perms> <dttm>              <chr> <chr>
-#> 1 …se/CITATION file     643 rw-r--r--   2026-03-11 09:37:27 root  root 
-#> 2 …DESCRIPTION file     383 rw-r--r--   2026-03-11 09:37:27 root  root 
-#> 3 base/INDEX   file   24.2K rw-r--r--   2026-03-11 09:37:27 root  root 
-#> 4 base/Meta    dire…     4K rwxr-xr-x   2026-04-18 12:22:05 root  root 
-#> 5 base/R       dire…     4K rwxr-xr-x   2026-04-18 12:22:05 root  root 
-#> 6 base/demo    dire…     4K rwxr-xr-x   2026-04-18 12:22:05 root  root 
-#> 7 base/help    dire…     4K rwxr-xr-x   2026-04-18 12:22:05 root  root 
-#> 8 base/html    dire…     4K rwxr-xr-x   2026-04-18 12:22:05 root  root 
+#> 1 …se/CITATION file     792 rw-r--r--   2026-10-29 18:39:53 root  root 
+#> 2 …DESCRIPTION file     399 rw-r--r--   2026-10-29 18:39:53 root  root 
+#> 3 base/INDEX   file   24.2K rw-r--r--   2026-10-29 18:39:53 root  root 
+#> 4 base/Meta    dire…     4K rwxr-xr-x   2026-12-26 19:57:59 root  root 
+#> 5 base/R       dire…     4K rwxr-xr-x   2026-12-26 19:57:59 root  root 
+#> 6 base/demo    dire…     4K rwxr-xr-x   2026-12-26 19:57:59 root  root 
+#> 7 base/help    dire…     4K rwxr-xr-x   2026-12-26 19:57:59 root  root 
+#> 8 base/html    dire…     4K rwxr-xr-x   2026-12-26 19:57:59 root  root 
 #> # ℹ 11 more variables: device_id <dbl>, hard_links <dbl>,
 #> #   special_device_id <dbl>, inode <dbl>, block_size <dbl>,
 #> #   blocks <dbl>, flags <int>, generation <dbl>, access_time <dttm>,

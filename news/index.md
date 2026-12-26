@@ -1,6 +1,17 @@
 # Changelog
 
+## fs (development version)
+
+- [`dir_ls()`](https://fs.r-lib.org/reference/dir_ls.md),
+  [`dir_map()`](https://fs.r-lib.org/reference/dir_ls.md),
+  [`dir_info()`](https://fs.r-lib.org/reference/dir_ls.md) and
+  [`dir_walk()`](https://fs.r-lib.org/reference/dir_ls.md) no longer
+  crash or return wrong results if the garbage collector runs at the
+  wrong time ([\#447](https://github.com/r-lib/fs/issues/447)).
+
 ## fs 2.1.0
+
+CRAN release: 2026-04-18
 
 - Also prefer system libuv on Ubuntu Linux
 
