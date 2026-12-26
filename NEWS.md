@@ -1,3 +1,8 @@
+# fs (development version)
+
+* `dir_ls()`, `dir_map()`, `dir_info()` and `dir_walk()` no longer crash or
+  return wrong results if the garbage collector runs at the wrong time (#447).
+
 # fs 2.1.0
 
 * Also prefer system libuv on Ubuntu Linux
