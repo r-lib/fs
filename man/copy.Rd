@@ -35,6 +35,14 @@ The new path (invisibly).
 The behavior of \code{dir_copy()} differs slightly than that of \code{file.copy()} when
 \code{overwrite = TRUE}. The directory will always be copied to \code{new_path}, even
 if the name differs from the basename of \code{path}.
+
+If \code{overwrite = FALSE} and \code{new_path} is an existing directory, \code{dir_copy()}
+copies \code{path} into \code{new_path}, as the shell command \verb{cp -r path new_path}
+does. The copy ends up at \code{path(new_path, path_file(path))}. Calling
+\code{dir_copy()} repeatedly with the same arguments therefore gives different
+results. The first call creates \code{new_path}. The second call creates
+\code{path(new_path, path_file(path))}. The third call fails because that
+directory exists.
 }
 \examples{
 \dontshow{.old_wd <- setwd(tempdir())}
