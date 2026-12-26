@@ -120,13 +120,10 @@ dir_ls(tmp)
 dir_delete(tmp)
 ```
 
-**fs** is designed to work well with the pipe, though because it is a
-minimal-dependency infrastructure package it doesn't provide the pipe itself.
-You will need to attach [magrittr](https://magrittr.tidyverse.org) or similar.
+**fs** is designed to work well with R's native pipe (`|>`), without
+needing an additional package.
 
 ```{r}
-library(magrittr)
-
 paths <- file_temp() |>
   dir_create() |>
   path(letters[1:5]) |>

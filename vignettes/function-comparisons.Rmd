@@ -16,9 +16,11 @@ knitr::opts_chunk$set(
 )
 ```
 
-Most of the functionality is **fs** can be approximated with functions in **base R**
+Most of the functionality in **fs** can be approximated with functions in **base R**
 or in a command line shell. The table at the end of this vignette can be used
-as a translation aid between these three methods.
+as a translation aid between these three methods. These are approximate
+comparisons: return values, error handling, platform support and options can
+differ. The shell examples assume a Unix-like shell.
 
 **fs** functions smooth over some of the idiosyncrasies of file handling with
 base R functions:
@@ -48,16 +50,22 @@ base R functions:
 
 | fs                                 | base                                                                    | shell                                |
 | ---                                | ---                                                                     | ---                                  |
-| `dir_ls("path")`                   | `list.files("path")`                                                    | `ls path`                            |
+| `dir_ls("path")`                                     | `list.files("path", full.names = TRUE)`                                  | `ls path`                              |
 | `dir_info("path")`                 | `file.info(list.files("path", full.names = TRUE))`                      | `ls -al path`                        |
-| `dir_copy("path", "new-path")`     | `dir.create("new-path"); file.copy("path", "new-path", recursive=TRUE)` | `cp path new-path`                   |
-| `dir_create("path")`               | `dir.create("path")`                                                    | `mkdir path`                         |
+| `dir_copy("path", "new-path")`                       | *No direct equivalent*                                                   | `cp -R path new-path`                  |
+| `dir_create("path")`                                 | `dir.create("path", recursive = TRUE)`                                   | `mkdir -p path`                        |
 | `dir_delete("path")`               | `unlink("path", recursive = TRUE)`                                      | `rm -rf path`                        |
 | `dir_exists("path")`               | `dir.exists("path")`                                                    | `if [ -d "path" ]; then ... ; fi`    |
 | ~~`dir_move()`~~ (see `file_move`) | `file.rename("path", "new-path")`                                       | `mv path new-path`                   |
-| `dir_map("path", fun)`             | *No direct equivalent*                                                  | `for file in $(ls path); do ...; done` |
+| `dir_map("path", fun)`                               | `lapply(list.files("path", full.names = TRUE), fun)`                     | `for file in path/*; do ...; done`     |
 | `dir_tree("path")`                 | *No direct equivalent*                                                  | `tree path`                          |
 
+
+`dir_copy()` copies the directory recursively. For a destination that does
+not yet exist, `cp -R path new-path` creates a copy at `new-path`. In contrast,
+base R's `file.copy(..., recursive = TRUE)` requires an existing destination
+directory and copies the source directory inside it. `dir_copy()` also has
+different destination handling when `overwrite = TRUE`.
 
 ## File functions
 
@@ -68,29 +76,40 @@ base R functions:
 | `file_copy("path", "new-path")`             | `file.copy("path", "new-path")`   | `cp path new-path`                |
 | `file_create("new-path")`                   | `file.create("new-path")`         | `touch new-path`                  |
 | `file_delete("path")`                       | `unlink("path")`                  | `rm path`                         |
-| `file_exists("path")`                       | `file.exists("path")`             | `if [ -f "path" ]; then ... ; fi` |
+| `file_exists("path")`                                | `file.exists("path")`                                                    | `if [ -e "path" ]; then ...; fi`       |
 | `file_info("path")`                         | `file.info("path")`               | `ls -al path`                     |
 | `file_move("path", "new-path")`             | `file.rename("path", "new-path")` | `mv path new-path`                |
 | `file_show("path")`                         | `browseURL("path")`               | `open path`                       |
-| `file_touch()`                              | *No direct equivalent*            | `touch path`                      |
-| `file_temp()`                               | `tempfile()`                      | `mktemp`                          |
+| `file_touch("path")`                                 | *No direct equivalent*                                                   | `touch path`                           |
+| `file_temp()`                                        | `tempfile()`                                                             | *No direct equivalent*                 |
 |  *No direct equivalent*                     | `file_test()`                     | `if [ -d "path" ]; then ...; fi`  |
+
+`file_create()` leaves an existing file unchanged, whereas `file.create()`
+truncates it and `touch` updates timestamps. `file_exists()` also returns `TRUE`
+for directories; use `is_file()` to check for regular files instead. Unlike
+`mktemp`, `file_temp()` and `tempfile()` return a name without creating a file.
 
 ## Path functions
 
 | fs                                                   | base                                              | shell                         |
 | ---                                                  | ---                                               | ---                           |
 | `path("top_dir", "nested_dir", "file", ext = "ext")` | `file.path("top_dir", "nested_dir", "file.ext")`  | `top_dir/nested_dir/file.ext` |
-| `path_temp()`, `path_temp("path")`                   | `tempdir()`, `file.path(tempdir(), "path")`       | `mktemp -d`                   |
-| `path_expand("~/path")`                              | `path.expand()`                                   | `realpath -m -s ~/path`       |
+| `path_temp()`, `path_temp("path")`                   | `tempdir()`, `file.path(tempdir(), "path")`                              | *No direct equivalent*                 |
+| `path_expand("~/path")`                              | `path.expand("~/path")`                                                  | `~/path`                               |
 | `path_dir("path")`                                   | `dirname("path")`                                 | `dirname path`                |
 | `path_file("path")`                                  | `basename("path")`                                | `basename path`               |
 | `path_home()`                                        | `path.expand("~")`                                | `$HOME`                       |
 | `path_package("pkgname", "dir", "file")`             | `system.file("dir", "file", package = "pkgname")` | *No direct equivalent*        |
-| `path_norm("path")`                                  | `normalizePath()`                                 | `realpath`                    |
-| `path_real("path")`                                  | `normalizePath(mustWork = TRUE)`                  | `realpath`                    |
+| `path_norm("path")`                                  | *No direct equivalent*                                                   | *No direct equivalent*                 |
+| `path_real("path")`                                  | `normalizePath("path", mustWork = TRUE)`                                 | `realpath path`                        |
 | `path_rel("path/foo", "path/bar")`                   | *No direct equivalent*                            | *No direct equivalent*        |
 | `path_common(c("path/foo", "path/bar", "path/baz"))` | *No direct equivalent*                            | *No direct equivalent*        |
 | `path_ext_remove("path")`                            | `sub("\\.[a-zA-Z0-9]*$", "", "path")`             | *No direct equivalent*        |
-| `path_ext_set("path", "new_ext")`                    | `sub("\\.[a-zA-Z0-9]*$", "new_ext", "path")`      | *No direct equivalent*        |
+| `path_ext_set("path", "new_ext")`                    | *No direct equivalent*                                                   | *No direct equivalent*                 |
 | `path_sanitize("path")`                              | *No direct equivalent*                            | *No direct equivalent*        |
+
+`path_temp()` returns the session temporary directory or constructs a path
+within it; it does not create a new directory. `path_norm()` removes `.` and
+simplifies `..` lexically, without resolving symbolic links or requiring the
+path to exist. `path_real()` resolves the actual filesystem path, including
+symbolic links.
