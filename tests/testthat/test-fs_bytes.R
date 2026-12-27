@@ -186,3 +186,35 @@ test_that("fs_bytes and integer are coercible", {
     1L
   )
 })
+
+test_that("fs_bytes always stores doubles (#409)", {
+  expect_type(unclass(fs_bytes(1L)), "double")
+  expect_type(unclass(fs_bytes(1:3)), "double")
+  expect_type(unclass(fs_bytes(c(a = 1L))), "double")
+  expect_named(fs_bytes(c(a = 1L)), "a")
+  expect_type(unclass(fs_bytes("1K")), "double")
+  expect_type(unclass(vctrs::vec_cast(1L, fs_bytes())), "double")
+})
+
+test_that("can combine integer-backed and double-backed fs_bytes (#409)", {
+  expect_identical(
+    vctrs::vec_c(fs_bytes(1L), fs_bytes(2.5)),
+    fs_bytes(c(1, 2.5))
+  )
+  expect_identical(
+    vctrs::vec_c(fs_bytes(2.5), fs_bytes(1L)),
+    fs_bytes(c(2.5, 1))
+  )
+  expect_identical(
+    vctrs::vec_c(fs_bytes(1L), 2L),
+    fs_bytes(c(1, 2))
+  )
+})
+
+test_that("casting fs_bytes to integer errors on lossy values (#409)", {
+  expect_identical(vctrs::vec_cast(fs_bytes(3), integer()), 3L)
+  expect_error(
+    vctrs::vec_cast(fs_bytes(2.5), integer()),
+    class = "vctrs_error_cast_lossy"
+  )
+})
