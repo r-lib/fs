@@ -148,6 +148,26 @@ describe("dir_ls", {
       }
     )
   })
+
+  it("protects its results from the garbage collector (#447)", {
+    skip_on_cran()
+    files <- sprintf("file-%03d", 1:100)
+    with_dir_tree(as.list(files), {
+      dir_ls()
+      withr::defer(gctorture2(0))
+      ok <- vapply(
+        6:55,
+        function(step) {
+          gctorture2(step)
+          res <- dir_ls()
+          gctorture2(0)
+          identical(as.character(res), files)
+        },
+        logical(1)
+      )
+      expect_true(all(ok))
+    })
+  })
 })
 
 describe("dir_map", {
