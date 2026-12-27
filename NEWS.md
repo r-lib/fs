@@ -1,5 +1,7 @@
 # fs (development version)
 
+* `dir_ls()`, `dir_map()`, `dir_info()` and `dir_walk()` no longer crash or
+  return wrong results if the garbage collector runs at the wrong time (#447).
 * `fs_bytes` vectors now always store doubles. Combining a `fs_bytes` vector created from an integer with one created from a double no longer fails inside vctrs, and casting `fs_bytes` to integer errors on non-integer values (@M-Colley, #409).
 
 # fs 2.1.0
