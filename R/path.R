@@ -154,6 +154,7 @@ path_join <- function(parts) {
 #' @describeIn path_math returns a normalized, absolute version of a path.
 #' @export
 path_abs <- function(path, start = ".") {
+  path <- as.character(path)
   if (!is_absolute_path(start)) {
     start <- path_norm(path(getwd(), start))
   }
@@ -302,7 +303,7 @@ path_rel <- function(path, start = ".") {
 #' # This will likely differ from the above on Windows
 #' path_home_r()
 path_expand <- function(path) {
-  path <- enc2utf8(path)
+  path <- enc2utf8(as.character(path))
 
   # We use the windows implementation if R_FS_HOME is set or if on windows
   path_tidy(.Call(
@@ -315,7 +316,7 @@ path_expand <- function(path) {
 #' @rdname path_expand
 #' @export
 path_expand_r <- function(path) {
-  path <- enc2utf8(path)
+  path <- enc2utf8(as.character(path))
 
   # Unconditionally use R_ExpandFileName
   path_tidy(.Call(fs_expand_, path, FALSE))
@@ -364,6 +365,7 @@ path_home_r <- function(...) {
 #' path_ext_set(path_ext_remove("file.tar.gz"), "zip")
 #' @export
 path_file <- function(path) {
+  path <- as.character(path)
   is_missing <- is.na(path)
   path[!is_missing] <- call_with_deduplication(basename, path[!is_missing])
   as.character(path)
@@ -373,6 +375,7 @@ path_file <- function(path) {
 #' @rdname path_file
 #' @export
 path_dir <- function(path) {
+  path <- as.character(path)
   is_missing <- is.na(path)
   path[!is_missing] <- call_with_deduplication(dirname, path[!is_missing])
   as.character(path_tidy(path))
@@ -396,6 +399,10 @@ path_ext <- function(path) {
 #' @rdname path_file
 #' @export
 path_ext_remove <- function(path) {
+  if (!is.character(path)) {
+    path <- as.character(path)
+  }
+
   dir <- path_dir(path)
   file <- sub("(?<!^|[.])\\.+([^.]+)$", "", path_file(path), perl = TRUE)
 
@@ -412,6 +419,8 @@ path_ext_remove <- function(path) {
 #' @rdname path_file
 #' @export
 path_ext_set <- function(path, ext) {
+  path <- as.character(path)
+
   if (!(length(ext) == length(path) || length(ext) == 1)) {
     assert_recyclable(list(path, ext))
   }
