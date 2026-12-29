@@ -7,8 +7,12 @@
 #' @template fs
 #' @param follow If `TRUE`, symbolic links will be followed (recursively) and
 #'   the results will be that of the final file rather than the link.
-#' @inheritParams dir_ls
-#' @return A data.frame with metadata for each file. Columns returned are as follows.
+#' @param fail If `TRUE` (the default), report an error if metadata cannot be
+#'   read. If `FALSE`, warn and return missing metadata in that row.
+#'   A path that does not exist, including a path whose parent is not a
+#'   directory, is represented by a row with the input path and `NA` metadata
+#'   for either setting of `fail`.
+#' @return A data.frame with metadata for each input path. Columns returned are as follows.
 #'  \item{path}{The input path, as a [fs_path()] character vector.}
 #'  \item{type}{The file type, as a factor of file types.}
 #'  \item{size}{The file size, as a [fs_bytes()] numeric vector.}
